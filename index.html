@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8d8e6">
+<title>Mon petit cocon du brevet 🌷</title>
+<style>
+:root{--pink:#e88eae;--deep:#a94e76;--pale:#fff2f7;--lav:#f1eafa;--ink:#543849;--muted:#987c8a;--line:#f1d8e3;--green:#6b9b7a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7fa,#f7efff 60%,#fff5f0);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:22px 16px 55px}.hero{background:linear-gradient(120deg,#f6c6d9,#eadcf8);border:1px solid #f1d1e1;border-radius:28px;padding:26px 24px;position:relative;overflow:hidden}.hero:after{content:"✿";position:absolute;right:24px;top:2px;font-size:110px;color:#fff8;transform:rotate(15deg)}
+.kicker{font-size:.75rem;letter-spacing:.16em;font-weight:800;color:#8f5570}.hero h1{font-size:clamp(2rem,6vw,3rem);margin:8px 0;color:#80445f}.hero p{max-width:600px;line-height:1.55;margin:0;color:#704d60}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 20px #9c668510}.stat strong{display:block;font-size:1.7rem;color:var(--deep)}.stat span{font-size:.82rem;color:var(--muted)}
+.panel{margin-top:14px}.panel h2{font-size:1.15rem;margin:0 0 12px;color:#874b68}.progress{height:11px;background:#f8e6ee;border-radius:20px;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,#e58cac,#bd9cdb);transition:width .25s}
+button,input,select,textarea{font:inherit}button{border:0;border-radius:13px;padding:10px 14px;background:var(--pink);color:white;font-weight:700;cursor:pointer}button.secondary{background:#f5e8f0;color:#87536b}button.danger{background:#fff0f2;color:#a94e76}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c99bd9;outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{background:#fff;color:#8d6074;border:1px solid var(--line)}.tab.active{background:#a95b7b;color:#fff}
+.day{border:1px solid var(--line);border-radius:16px;padding:13px;margin:9px 0;background:#fff}.day h3{margin:0 0 8px;font-size:1rem}.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #f7edf1}.task input{accent-color:#d9789e;width:18px;height:18px;margin-top:3px}.task label{flex:1;line-height:1.35}.task small{display:block;color:var(--muted);margin-top:3px}.done{text-decoration:line-through;color:#ad9ba4}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-weight:700;font-size:.88rem;color:#80546a}input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quote{background:linear-gradient(120deg,#fff0f6,#f3edff);border-radius:18px;padding:18px;text-align:center;margin-top:14px;color:#88506a;font-weight:700;line-height:1.5}.hint{font-size:.83rem;color:var(--muted);line-height:1.5}.pill{display:inline-block;background:#f8eaf1;border-radius:20px;padding:4px 9px;font-size:.75rem;color:#985b78}
+footer{text-align:center;color:#aa8b9b;font-size:.8rem;margin-top:22px}
+@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.hero{padding:22px 18px}.hero:after{right:4px;font-size:75px}}
+</style>
+</head>
+<body><main>
+<header class="hero"><div class="kicker">MON PETIT ESPACE DE RÉUSSITE ✨</div><h1>Mon cocon du brevet 🌷</h1><p>Un petit pas à la fois, sans pression. Ici, chaque effort compte et tu avances à ton rythme. Tu es capable de belles choses !</p></header>
+<section class="stats">
+<div class="stat"><strong id="percent">0%</strong><span>de ma semaine accomplie</span></div>
+<div class="stat"><strong id="completed">0</strong><span>petites victoires</span></div>
+<div class="stat"><strong id="remaining">0</strong><span>missions à ton rythme</span></div>
+</section>
+<section class="panel"><div class="row"><h2>🌸 Ma progression</h2><span class="pill" id="weekLabel">Ma semaine</span></div><div class="progress"><div id="bar"></div></div><p class="hint" id="encourage">Chaque exercice terminé est une victoire. On continue doucement !</p></section>
+<nav class="tabs"><button class="tab active" data-tab="plan">Mon planning</button><button class="tab" data-tab="add">Mes devoirs</button><button class="tab" data-tab="difficulties">Mes difficultés</button></nav>
+<section id="plan" class="view panel"><div class="row"><h2>🗓️ Mes missions de la semaine</h2><button class="secondary" id="newWeek">Nouvelle semaine</button></div><p class="hint">Coche les missions quand tu les as faites. Tu peux modifier ou ajouter tes devoirs dans l’onglet « Mes devoirs ».</p><div id="days"></div></section>
+<section id="add" class="view panel" hidden><h2>📚 Ajouter un devoir ou une révision</h2><div class="formgrid"><div class="field"><label for="subject">Matière</label><select id="subject"><option>Maths</option><option>Français</option><option>Histoire-géo</option><option>Physique-chimie</option><option>SVT</option><option>Anglais</option><option>Espagnol</option><option>Autre</option></select></div><div class="field"><label for="day">Jour</label><select id="day"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option><option>Dimanche</option></select></div></div><div class="field"><label for="taskTitle">Ce que je dois faire</label><input id="taskTitle" placeholder="Ex. : exercices sur les fractions"></div><div class="field"><label for="duration">Durée (minutes)</label><select id="duration"><option>15</option><option selected>20</option><option>25</option><option>30</option><option>40</option></select></div><button id="addTask">Ajouter à mon planning 💗</button><p class="hint">Astuce : vise des séances courtes. Après 20 à 30 minutes, fais une pause.</p></section>
+<section id="difficulties" class="view panel" hidden><h2>🦋 Les matières où j’ai besoin d’aide</h2><p class="hint">Pas de jugement : cette liste sert juste à choisir quoi revoir en priorité.</p><div class="formgrid"><div class="field"><label for="weakSubject">Matière</label><select id="weakSubject"><option>Maths</option><option>Français</option><option>Histoire-géo</option><option>Physique-chimie</option><option>SVT</option><option>Anglais</option><option>Espagnol</option></select></div><div class="field"><label for="level">Comment je me sens ?</label><select id="level"><option value="1">Ça va plutôt bien</option><option value="2" selected>J’ai besoin de m’entraîner</option><option value="3">Je suis un peu perdue</option></select></div></div><div class="field"><label for="note">Ce qui me bloque (facultatif)</label><textarea id="note" placeholder="Ex. : je ne comprends pas les fractions…"></textarea></div><button id="saveDifficulty">Enregistrer ma difficulté</button><div id="difficultyList"></div></section>
+<section class="quote" id="quote">« Tu n’as pas besoin d’être parfaite. Tu as juste besoin de croire en tes progrès. » 💕</section>
+<section class="panel"><h2>💌 Le petit mot du jour</h2><p id="daily">Respire. Tu as le droit de faire des erreurs : c’est comme ça qu’on apprend. Je suis fière de toi !</p><button class="secondary" id="another">Un autre encouragement ✨</button></section>
+<section class="panel"><h2>🔒 Tes données</h2><p class="hint">Tes missions et tes difficultés sont enregistrées dans ce navigateur sur cet appareil. Pour les retrouver sur un autre appareil, il faudra exporter puis importer ta sauvegarde.</p><div class="row"><button class="secondary" id="export">Exporter ma sauvegarde</button><label class="secondary" style="padding:10px 14px;border-radius:13px;cursor:pointer;font-weight:700">Importer <input id="import" type="file" accept="application/json" hidden></label></div><p class="hint">Le planning ne se connecte pas automatiquement à Pronote. Chaque semaine, ajoute les devoirs reçus et les matières à retravailler : le tableau de bord se mettra à jour avec tes cases cochées.</p></section>
+<footer>Fabriqué avec douceur pour une future championne 🌷</footer>
+</main>
+<script>
+const days=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const defaults=[
+["Lundi","Maths","Revoir une notion et faire 2 exercices",20],
+["Lundi","Français","Lire une courte fiche ou revoir une règle",15],
+["Mardi","Histoire-géo","Revoir une leçon et réciter les mots-clés",20],
+["Mercredi","Maths","Faire 3 exercices progressifs",25],
+["Mercredi","SVT","Revoir un schéma et expliquer la leçon à voix haute",20],
+["Jeudi","Physique-chimie","Revoir une formule et faire 2 applications",20],
+["Vendredi","Langues","Revoir le vocabulaire pendant 15 minutes",15],
+["Samedi","Au choix","Reprendre calmement la matière la plus difficile",25],
+["Dimanche","Pause & préparation","Préparer le sac et choisir les objectifs de la semaine",10]
+].map((x,i)=>({id:"d"+i,day:x[0],subject:x[1],title:x[2],duration:x[3],done:false}));
+let state=JSON.parse(localStorage.getItem("coconBrevet")||"null")||{tasks:defaults,difficulties:[]};
+const save=()=>{localStorage.setItem("coconBrevet",JSON.stringify(state));render()};
+function render(){
+ const tasks=state.tasks,done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
+ document.getElementById("percent").textContent=pct+"%";document.getElementById("completed").textContent=done;document.getElementById("remaining").textContent=total-done;document.getElementById("bar").style.width=pct+"%";
+ document.getElementById("encourage").textContent=pct===100?"Bravo ! Tu as terminé toutes tes missions. Pense à te reposer !":done?"Tu avances ! Même une petite séance compte énormément.":"Pas besoin de tout faire d’un coup. Commence par une petite mission.";
+ document.getElementById("days").innerHTML=days.map(day=>{let list=tasks.filter(t=>t.day===day);return list.length?`<div class="day"><h3>${day}</h3>${list.map(t=>`<div class="task"><input type="checkbox" data-id="${t.id}" ${t.done?"checked":""} aria-label="Terminer ${esc(t.title)}"><label class="${t.done?"done":""}"><b>${esc(t.subject)} · ${t.duration} min</b><small>${esc(t.title)}</small></label><button class="danger" data-delete="${t.id}" title="Supprimer">×</button></div>`).join("")}</div>`:""}).join("")||"<p class='hint'>Aucune mission pour le moment. Ajoute-en une dans « Mes devoirs ».</p>";
+ document.getElementById("difficultyList").innerHTML=state.difficulties.map((d,i)=>`<div class="day"><b>${esc(d.subject)}</b> · ${["","Ça va plutôt bien","Besoin de m’entraîner","Un peu perdue"][d.level]}<p class="hint">${esc(d.note||"Pas de précision")}</p><button class="danger" data-diff="${i}">Supprimer</button></div>`).join("");
+ document.querySelectorAll("[data-id]").forEach(el=>el.onchange=()=>{let t=state.tasks.find(t=>t.id===el.dataset.id);if(t)t.done=el.checked;save()});
+ document.querySelectorAll("[data-delete]").forEach(el=>el.onclick=()=>{state.tasks=state.tasks.filter(t=>t.id!==el.dataset.delete);save()});
+ document.querySelectorAll("[data-diff]").forEach(el=>el.onclick=()=>{state.difficulties.splice(+el.dataset.diff,1);save()});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!==b.dataset.tab)});
+document.getElementById("addTask").onclick=()=>{let title=document.getElementById("taskTitle").value.trim();if(!title)return alert("Écris d’abord ton devoir ou ta mission.");state.tasks.push({id:"t"+Date.now(),day:document.getElementById("day").value,subject:document.getElementById("subject").value,title,duration:+document.getElementById("duration").value,done:false});document.getElementById("taskTitle").value="";save();document.querySelector('[data-tab="plan"]').click()};
+document.getElementById("saveDifficulty").onclick=()=>{state.difficulties.push({subject:document.getElementById("weakSubject").value,level:document.getElementById("level").value,note:document.getElementById("note").value});document.getElementById("note").value="";save()};
+document.getElementById("newWeek").onclick=()=>{if(confirm("Créer une nouvelle semaine ? Les missions cochées seront décochées, tes devoirs et difficultés seront conservés.")){state.tasks.forEach(t=>t.done=false);save()}};
+const words=["Tu as le droit d’apprendre à ton rythme. Chaque effort compte. 💗","Une erreur n’est pas un échec : c’est une occasion de comprendre. 🌷","Tu es plus forte que le stress du moment. Respire, puis fais une chose à la fois. 🦋","Tu n’as pas besoin d’être première. Tu as juste besoin de progresser. ✨","Même 15 minutes de travail, c’est déjà une victoire. Bravo ! 💕"];
+document.getElementById("another").onclick=()=>document.getElementById("daily").textContent=words[Math.floor(Math.random()*words.length)];
+document.getElementById("export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.href=u;a.download="sauvegarde-cocon-brevet.json";a.click();URL.revokeObjectURL(u)};
+document.getElementById("import").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.tasks)||!Array.isArray(x.difficulties))throw 0;state=x;save();alert("Sauvegarde importée !")}catch{alert("Ce fichier de sauvegarde n’est pas valide.")}};
+document.getElementById("weekLabel").textContent="Semaine du "+new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+render();
+</script></body></html>
